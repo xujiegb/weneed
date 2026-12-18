@@ -1614,7 +1614,7 @@ mod tests {
             let retired = Arc::new(Counter::default());
             {
                 let waker = Waker::from(Arc::clone(&retired));
-                let mut abandoned = Box::pin(stream.write(b"b"));
+                let mut abandoned = std::pin::pin!(stream.write(b"b"));
                 assert!(abandoned.as_mut().poll(&mut Context::from_waker(&waker)).is_pending());
             }
             if operation == "zero write" {
