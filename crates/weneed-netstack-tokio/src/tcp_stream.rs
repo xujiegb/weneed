@@ -289,7 +289,7 @@ impl AsyncRead for NetstackTcpStream {
                 // Return only the old unread charge; arrivals during copy stay behind it in order.
                 let returned = checked_out.transfer_to(&mut inner.receive_memory, reserved - consumed);
                 debug_assert!(returned);
-                incoming.extend(inner.incoming.drain(..));
+                incoming.append(&mut inner.incoming);
                 inner.incoming = incoming;
                 let queue_empty = inner.incoming.is_empty();
                 let budget_backpressured = queue_empty && inner.receive_memory.pressure() == MemoryPressure::Full;
