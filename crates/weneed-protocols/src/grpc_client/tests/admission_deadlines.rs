@@ -659,6 +659,7 @@ async fn one_parent_opening_wakes_distinct_read_write_callers_on_ready_and_failu
             drop(io);
             assert_no_rpc_owners(pool.shutdown().await);
             if let Some(server) = server { server.close().await; }
+            #[cfg(not(any(target_os = "macos", target_os = "freebsd")))]
             drop(refused_endpoint);
         }
     }).await;
