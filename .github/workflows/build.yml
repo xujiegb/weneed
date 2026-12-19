@@ -437,7 +437,7 @@ jobs:
       matrix:
         include:
           - {target: x86_64-unknown-freebsd, cpu: x86_64, layout: amd64/amd64, release: '15.2', machine: x86-64}
-          - {target: i686-unknown-freebsd, cpu: i686, layout: i386/i386, release: '14.6', machine: '80386'}
+          - {target: i686-unknown-freebsd, cpu: i686, layout: i386/i386, release: '14.5', machine: '80386'}
           - {target: aarch64-unknown-freebsd, cpu: aarch64, layout: arm64/aarch64, release: '15.2', machine: AArch64}
           - {target: powerpc64le-unknown-freebsd, cpu: powerpc64le, layout: powerpc/powerpc64le, release: '15.2', machine: PowerPC64}
           - {target: riscv64gc-unknown-freebsd, cpu: riscv64, layout: riscv/riscv64, release: '15.2', machine: RISC-V}
